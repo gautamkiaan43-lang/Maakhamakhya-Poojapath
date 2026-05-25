@@ -1,15 +1,15 @@
 const cloudinary = require('cloudinary').v2;
 
-cloudinary.config({
+const cloudinaryConfig = {
     cloud_name: "de1s1o9xc",
     api_key: "787335565981221",
     api_secret: "NwuREaqQyJp06D4sQMiCzz7DSCM",
-});
+};
 const uploadSingleImageToCloudinary = async (req, res, next) => {
     try {
         if (req.file) {
             const dataUrl = `data:${req.file.mimetype};base64,${req.file.buffer.toString('base64')}`;
-            const result = await cloudinary.uploader.upload(dataUrl);
+            const result = await cloudinary.uploader.upload(dataUrl, cloudinaryConfig);
             req.uploadedImageUrl = {
                 url: result.secure_url,
             }

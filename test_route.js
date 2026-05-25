@@ -54,13 +54,6 @@ async function runMockAPI() {
                     size: imgBuffer.length
                 }
             ],
-            poojaVideo: [
-                {
-                    mimetype: "video/mp4",
-                    buffer: imgBuffer, // mock a tiny video file
-                    size: imgBuffer.length
-                }
-            ]
         }
     };
 

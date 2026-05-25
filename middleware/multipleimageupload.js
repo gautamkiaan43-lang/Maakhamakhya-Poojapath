@@ -1,10 +1,10 @@
 const cloudinary = require('cloudinary').v2;
 
-cloudinary.config({
+const cloudinaryConfig = {
     cloud_name: "dfporfl8y",
     api_key: "244749221557343",
     api_secret: "jDkVlzvkhHjb81EvaLjYgtNtKsY",
-});
+};
 
 const uploadCloudinary = async (req, res, next) => {
     try {
@@ -21,7 +21,7 @@ const uploadCloudinary = async (req, res, next) => {
         if (req.files.images) {
             for (const file of req.files.images) {
                 const dataUrl = `data:${file.mimetype};base64,${file.buffer.toString('base64')}`;
-                const result = await cloudinary.uploader.upload(dataUrl);
+                const result = await cloudinary.uploader.upload(dataUrl, cloudinaryConfig);
                 uploadedImages.push(result.secure_url);
             }
         }
@@ -32,6 +32,7 @@ const uploadCloudinary = async (req, res, next) => {
             const dataUrl = `data:${file.mimetype};base64,${file.buffer.toString('base64')}`;
 
             const result = await cloudinary.uploader.upload(dataUrl, {
+                ...cloudinaryConfig,
                 resource_type: "video", // Video upload ke liye ye zaroori hai
                 format: "mp4" // Specific format rakhna ho to define karein
             });
@@ -46,7 +47,7 @@ const uploadCloudinary = async (req, res, next) => {
                 return res.status(400).json({ message: "Pooja video size should not exceed 3 MB." });
             }
             const dataUrl = `data:${file.mimetype};base64,${file.buffer.toString('base64')}`;
-            const result = await cloudinary.uploader.upload(dataUrl);
+            const result = await cloudinary.uploader.upload(dataUrl, cloudinaryConfig);
             freeParasad = result.secure_url;
         }
 
@@ -54,7 +55,7 @@ const uploadCloudinary = async (req, res, next) => {
         if (req.files.paidRemedy) {
             const file = req.files.paidRemedy[0];
             const dataUrl = `data:${file.mimetype};base64,${file.buffer.toString('base64')}`;
-            const result = await cloudinary.uploader.upload(dataUrl);
+            const result = await cloudinary.uploader.upload(dataUrl, cloudinaryConfig);
             paidRemedy = result.secure_url;
         }
 
